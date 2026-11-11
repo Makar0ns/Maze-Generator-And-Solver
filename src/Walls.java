@@ -1,5 +1,5 @@
 public enum Walls {
     WALL,
-    NOWALL,
+    NO_WALL,
     BORDER
 }
