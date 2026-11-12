@@ -1,12 +1,12 @@
 public class Cell {
     public Walls left, right, top,  bottom;
     public boolean visited;
-    public int x, y;
+    public int row, col;
     public int content;
 
-    public Cell(int x,int y){
-        this.x = x;
-        this.y = y;
+    public Cell(int row,int col){
+        this.row = row;
+        this.col = col;
         this.visited = false;
         this.content = 0;
         this.left = Walls.WALL;

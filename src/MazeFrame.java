@@ -5,20 +5,20 @@ import java.util.*;
 
 
 public class MazeFrame extends JFrame{
-    int n = 4;
-    int m = 4;
+    int n = 10;
+    int m = 10;
     Cell[][] maze = new Cell[n][m];
     int[][] mask = {{0,-1,0,1},{-1,0,1,0}}; //mask to check all neighbors
+    MazeCanvas canvas;
 
     public MazeFrame(){
         setTitle("My Maze");
         setSize(700, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         initiateMaze();
-        //displayMaze();
-        dfs(maze[0][0]);
-        displayMaze();
-        add(new MazeCanvas(maze));
+        canvas = new MazeCanvas(maze);
+        canvas.dfsProgress = maze[0][0];
+        add(canvas);
     }
 
     public void initiateMaze(){
@@ -40,7 +40,7 @@ public class MazeFrame extends JFrame{
         }
     }
 
-    public void dfs(Cell current){
+    public void dfs(Cell current) throws InterruptedException{
         current.visited = true;
         current.content = 1;
         Stack<Cell> stack = new Stack<>();
@@ -49,34 +49,51 @@ public class MazeFrame extends JFrame{
         while(!stack.empty()) {
             ArrayList<Cell> neighbors;
             neighbors = getNeighbors(current);
-            if(!neighbors.isEmpty()) {//if cell has unvisited neighbors
-                //System.out.println();
+            if(!neighbors.isEmpty()) {            //if cell has unvisited neighbors
                 Cell next = neighbors.getFirst(); //getting first random unvisited neighbor
                 deleteWalls(current,next);
                 current = next;
                 current.visited = true;
                 current.content++;
                 stack.push(current);
+
             }
             else {
-                stack.pop();
+                 stack.pop();
                 if(!stack.isEmpty())
                     current = stack.lastElement();
             }
-
+            canvas.dfsProgress = current;        //giving tracking dot current position of the cell
+            canvas.repaint();
+            Thread.sleep(100);              //waiting 100 ms before moving on
         }
+    }
+
+
+    //method that uses Runnable interface to initiate starting pause before building the maze, and then starts the process
+    public void showDFS(){
+        Runnable generateDelay = () -> {
+            try{
+                Thread.sleep(1000);
+                dfs(maze[0][0]);
+            } catch(InterruptedException err){
+                System.out.println("Thread was interrupted!");
+                err.printStackTrace();
+            }
+        };
+        new Thread(generateDelay).start();
     }
 
     //method to get all neighbors available for current element
     public ArrayList<Cell> getNeighbors(Cell curr) {
         ArrayList<Cell> result = new ArrayList<Cell>();
         for(int i = 0; i<mask[0].length; i++){
-            int new_x = curr.x+mask[0][i];//new x coordinate for neighboring cell
-            int new_y = curr.y+mask[1][i];//new y coordinate for neighboring cell
+            int new_row = curr.row+mask[0][i];//new col coordinate for neighboring cell
+            int new_col = curr.col+mask[1][i];//new row coordinate for neighboring cell
 
-            if((new_x>=0 && new_y>=0) && (new_x<=n-1 && new_y<=m-1))
-                if (!maze[new_x][new_y].visited)  //checking if current neighbor is not visited -> add it to the list
-                    result.add(maze[new_x][new_y]);
+            if((new_row >= 0 && new_row < n) && (new_col >= 0 && new_col < m))
+                if (!maze[new_row][new_col].visited)  //checking if current neighbor is not visited -> add it to the list
+                    result.add(maze[new_row][new_col]);
         }
         Collections.shuffle(result); //shuffling the arraylist
         return result;
@@ -86,9 +103,9 @@ public class MazeFrame extends JFrame{
     public void deleteWalls(Cell current, Cell next){
         int result_num = 5;
         for(int i = 0; i<mask[0].length; i++) {
-            int new_x = current.x + mask[0][i];
-            int new_y = current.y + mask[1][i];
-            if(new_x==next.x && new_y==next.y) {  //if they match, we found our target
+            int new_row = current.row + mask[0][i];
+            int new_col = current.col + mask[1][i];
+            if(new_row==next.row && new_col==next.col) {  //if they match, we found our target
                 result_num = i;
                 break;
             }
@@ -130,6 +147,8 @@ public class MazeFrame extends JFrame{
 
 
     public static void main(String[] args){
-        new MazeFrame().setVisible(true);
+        MazeFrame frame = new MazeFrame();
+        frame.setVisible(true);
+        frame.showDFS();
     }
 }
