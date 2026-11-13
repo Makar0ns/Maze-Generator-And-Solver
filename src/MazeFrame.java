@@ -3,8 +3,8 @@ import javax.swing.*;
 
 public class MazeFrame extends JFrame{
     //setting dimensions for the maze
-    private final int n = 20;
-    private final int m = 20;
+    private final int n = 10;
+    private final int m = 10;
 
     //setting start and end point for BFS
     private final int start_row = 0;

@@ -15,6 +15,7 @@ public class MazeCanvas extends JPanel{           //JPanel for smooth painting, 
 
         start_x+=10;
         start_y+=10;
+
         if(cell.top == Walls.WALL || cell.top == Walls.BORDER) {
             if (cell.top == Walls.BORDER)
                 g.setColor(Color.RED);
@@ -69,6 +70,14 @@ public class MazeCanvas extends JPanel{           //JPanel for smooth painting, 
                      int start_y = (i * cell_side) + distanceToWall;
 
                      g.setColor(Color.GREEN);
+                     g.fillRect(start_x, start_y, side, side);
+                 }
+                 else if(maze[i][j].visited){
+                     int side = cell_side - 2 ;
+                     int start_x = (j * cell_side) + 12;
+                     int start_y = (i * cell_side) + 12;
+
+                     g.setColor(new Color(224, 224, 224));
                      g.fillRect(start_x, start_y, side, side);
                  }
              }
