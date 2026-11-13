@@ -1,11 +1,10 @@
-import java.awt.*;
 import Tools.QueueReferenceBased;
 
-public class BreathFirstSearch extends Algorithms implements Runnable{
+public class BreadthFirstSearch extends Algorithms implements Runnable{
 
     protected int start_row, start_col, end_row, end_col;
 
-    public BreathFirstSearch(Cell[][] setMaze, MazeCanvas setCanvas, int n, int m, int s_row, int s_col, int e_row, int e_col){
+    public BreadthFirstSearch(Cell[][] setMaze, MazeCanvas setCanvas, int n, int m, int s_row, int s_col, int e_row, int e_col){
         super(setMaze,setCanvas,n,m);
         this.start_row = s_row;
         this.start_col = s_col;
@@ -48,6 +47,8 @@ public class BreathFirstSearch extends Algorithms implements Runnable{
             }
         }
 
+
+        //finding the path back to starting element by backtracking
         first.isOnPath = true;                          //setting target element on path
         while(first.content != maze[0][0].content){
             //looping through neighbors to find parent node

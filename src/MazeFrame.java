@@ -1,7 +1,4 @@
 import javax.swing.*;
-import java.math.*;
-import java.util.*;
-
 
 
 public class MazeFrame extends JFrame{
@@ -52,7 +49,7 @@ public class MazeFrame extends JFrame{
         MazeFrame frame = new MazeFrame();
         Algorithms DFS = new DepthFirstSearch(frame.maze, frame.canvas, frame.n, frame.m);
         Thread showDFSThread = new Thread(DFS);
-        Algorithms BFS = new BreathFirstSearch(frame.maze, frame.canvas, frame.n, frame.m, frame.start_row, frame.start_col, frame.end_row, frame.end_col);
+        Algorithms BFS = new BreadthFirstSearch(frame.maze, frame.canvas, frame.n, frame.m, frame.start_row, frame.start_col, frame.end_row, frame.end_col);
         Thread showBFSThread = new Thread(BFS);
 
         frame.setVisible(true);

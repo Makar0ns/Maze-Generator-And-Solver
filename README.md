@@ -6,6 +6,13 @@ Instructions:
 0 < start_row < N-1, 0 < start_col < M-1, 0 < end_row < N-1, 0 < end_col < M-1.
 
 
+Design decisions:
+I have a package called Tools that contains Stack and Queue from labs implemented as reference based objects.\
+Then I have main class MazeFrame which initialises the grid, MazeCanvas that generates canvas and does drawing, Cell that defines each element in the grid,
+and then I have Algorithms abstract class, which acts as a superclass for both DepthFirstSearch and BreadthFirstSearch.\
+DepthFirstSearch class implements Runnable so it runs on a thread. Inside I have a method dfs which I call in run(). Same principle is applied to BreadthFirstSearch.
+In main() I initialise MainFrame object, and two threads - BFS and DFS. I start DFS and wait until it is done and then start BFS.
+
 Changes History: \
 Added constructor that generates basic maze filled with 0 as values, borders on all sides, unvisited, and with coordinates X and Y.\
 Added border walls for maze, so that you can check if you are in bounds.\
