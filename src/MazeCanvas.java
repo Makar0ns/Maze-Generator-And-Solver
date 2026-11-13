@@ -3,11 +3,13 @@ import javax.swing.JPanel;
 
 public class MazeCanvas extends JPanel{           //JPanel for smooth painting, as it uses buffering
 
-    Cell[][] maze;
+    private Cell[][] maze;
+    public Cell traversalProgress;
+
+
     public MazeCanvas(Cell[][] newMaze){
         this.maze = newMaze;
     }
-    public Cell dfsProgress;
 
     public void drawCell(Graphics g, Cell cell, int start_y, int start_x, int cell_side){
 
@@ -58,17 +60,30 @@ public class MazeCanvas extends JPanel{           //JPanel for smooth painting, 
          for(int i = 0; i< maze.length; i++){
              for(int j = 0; j<maze[0].length; j++){
                  drawCell(g, maze[i][j], i*cell_side, j*cell_side, cell_side);
+
+                 //if we are backtracking and building a path, draw a square
+                 if(maze[i][j].isOnPath){
+                     int side = Math.max(5, cell_side/3);
+                     int distanceToWall = (cell_side - side)/2 + 10;
+                     int start_x = (j * cell_side) + distanceToWall;
+                     int start_y = (i * cell_side) + distanceToWall;
+
+                     g.setColor(Color.GREEN);
+                     g.fillRect(start_x, start_y, side, side);
+                 }
              }
          }
 
          //drawing a dot to show DFS traversal
-         if(dfsProgress!=null){
+         if(traversalProgress!=null){
              int diameter = Math.max(5,cell_side/3);
              int distanceToWall = (cell_side - diameter)/2 + 10;
-             int circle_x = ( dfsProgress.col * cell_side) + distanceToWall;
-             int circle_y = (dfsProgress.row * cell_side) + distanceToWall;
+             int circle_x = ( traversalProgress.col * cell_side) + distanceToWall;
+             int circle_y = (traversalProgress.row * cell_side) + distanceToWall;
              g.setColor(Color.BLUE);
              g.fillOval(circle_x,circle_y, diameter, diameter);
          }
+
+
     }
 }

@@ -3,6 +3,7 @@ public class Cell {
     public boolean visited;
     public int row, col;
     public int content;
+    public boolean isOnPath;
 
     public Cell(int row,int col){
         this.row = row;
@@ -13,6 +14,7 @@ public class Cell {
         this.right = Walls.WALL;
         this.top = Walls.WALL;
         this.bottom = Walls.WALL;
+        this.isOnPath = false;
     }
 
 }
